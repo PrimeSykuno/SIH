@@ -9,7 +9,7 @@ import {
 import "leaflet/dist/leaflet.css";
 import "./App.css";
 
-const API_URL = "https://sih-9292.onrender.com/docs";
+const API_URL = "https://sih-9292.onrender.com";
 
 const locations = [
   "Shillong, Meghalaya",
