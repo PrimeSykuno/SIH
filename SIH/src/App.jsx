@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -9,7 +9,7 @@ import {
 import "leaflet/dist/leaflet.css";
 import "./App.css";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://sih-9292.onrender.com/docs";
 
 const locations = [
   "Shillong, Meghalaya",
@@ -75,13 +75,20 @@ const locationData = {
 
 function MapController({ location }) {
   const map = useMap();
-  const data = locationData[location];
 
-  if (data) {
-    map.flyTo([data.latitude, data.longitude], 9, {
+  useEffect(() => {
+    const data = locationData[location];
+
+    if (!data) return;
+
+    map.flyTo([data.latitude, data.longitude], 8, {
       duration: 1.2,
     });
-  }
+
+    setTimeout(() => {
+      map.invalidateSize();
+    }, 300);
+  }, [location, map]);
 
   return null;
 }
@@ -292,11 +299,16 @@ function App() {
 
             <div className="real-map">
               <MapContainer
-                center={[25.8, 92.5]}
-                zoom={6}
-                scrollWheelZoom={true}
-                className="leaflet-map"
-              >
+  center={[25.8, 92.5]}
+  zoom={6}
+  scrollWheelZoom={true}
+  className="leaflet-map"
+  whenReady={(event) => {
+    setTimeout(() => {
+      event.target.invalidateSize();
+    }, 500);
+  }}
+>
                 <TileLayer
                   attribution='&copy; OpenStreetMap contributors'
                   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
